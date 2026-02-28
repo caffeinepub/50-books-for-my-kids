@@ -1,0 +1,173 @@
+{
+  "kind": "build_request",
+  "title": "50 Books for My Kids — Parenting Reading Journey Blog",
+  "projectName": "50 Books for My Kids",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and API for blog posts, where each post represents a book the author has read to their kids. Each post must include: book title, author name, cover image URL (optional), date read, a short summary of the book, a personal review/reading experience, age range recommendation, and a published/draft status flag.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create post for each book I read"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores and retrieves book posts with all specified fields",
+        "Posts can be created, read, updated, and deleted via canister calls",
+        "Posts support published and draft states",
+        "Total count of published posts is retrievable for the progress tracker"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a public blog homepage that introduces the author's pledge to read 50 books to their kids, displays a visual progress tracker showing how many books have been read out of 50, and lists the most recent published book posts as preview cards.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "capture my parent reading journey",
+          "pledged to read 50 books for my kids"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage displays a clear headline and short paragraph explaining the reading pledge",
+        "Progress bar or counter shows X of 50 books read, updating based on published posts",
+        "Recent book posts appear as cards showing book title, date read, and a short excerpt",
+        "Clicking a card navigates to the full post page"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build an individual book post page that displays the full content of a single book post, including the book title, author, cover image (if provided), date read, summary, the parent's personal reading experience and review, and age range recommendation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "create post for each book I read"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each published post is accessible via a unique route",
+        "All post fields are rendered clearly and readably",
+        "Page includes a back link to the homepage or book archive"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a book archive/list page that shows all published book posts in a browsable grid or list, each showing the book cover (if available), title, and date read. This serves as a full record of the reading journey.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "pledged to read 50 books",
+          "capture my parent reading journey"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Archive page lists all 50 book slots, visually distinguishing read vs. not-yet-read slots",
+        "Published books show title, cover thumbnail, and date read",
+        "Clicking a published book navigates to its full post page"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Include motivational messaging and calls-to-action throughout the site — on the homepage, on individual post pages, and on the archive page — encouraging other parents to read books to their kids.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Intention is to motivate parents to read books to their kids"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage includes at least one motivational banner or section directed at parents",
+        "Individual post pages end with an encouraging message or prompt for parents",
+        "Calls-to-action are warm, community-oriented, and aligned with the blog's mission"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a protected admin interface (accessible only to the authenticated blog owner via Internet Identity) to create, edit, and manage book posts, including setting a post to draft or published.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to create post for each book I read"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin area is only accessible after Internet Identity login",
+        "Admin can create a new book post with all required fields",
+        "Admin can edit existing posts and toggle between draft and published",
+        "Admin can delete posts",
+        "Non-authenticated users are redirected away from the admin area"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a warm, nurturing, and joyful visual theme throughout the site — using earthy tones, playful typography, and cozy book-inspired imagery. The design should feel welcoming to parents and celebrate the joy of reading to children. Enforce this theme consistently across all pages and components.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent color palette (warm tones such as amber, terracotta, cream, or forest green) is applied across all pages",
+        "Typography feels warm and readable, with a distinct heading style evoking storytelling",
+        "Layout is clean, comfortable, and parent-friendly on both desktop and mobile",
+        "Hero section on the homepage uses a custom generated background image"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Render the generated static assets — hero background image and logo — from frontend/public/assets/generated on the homepage.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero background image is loaded from frontend/public/assets/generated/hero-bg.dim_1440x600.png",
+        "Blog logo/icon is loaded from frontend/public/assets/generated/blog-logo.dim_256x256.png",
+        "Images display correctly on all screen sizes"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in a single Motoko actor in backend/main.mo",
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui",
+    "Authentication must use Internet Identity only — no third-party auth providers",
+    "No external databases; all data must be stored in Motoko stable variables"
+  ],
+  "nonGoals": [
+    "Comment system or user-generated content from readers",
+    "Email newsletter or push notification features",
+    "Social media API integrations",
+    "Multi-author support — this is a single-author personal blog",
+    "E-commerce or paid content features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm illustrated blog hero banner with open books, soft golden light, and a parent silhouette reading to a child on a cozy armchair, earthy amber and cream tones (hero-bg.dim_1440x600.png)",
+      "Circular blog logo illustration of a small stack of colorful children's books with a heart above them, on a warm cream background (blog-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

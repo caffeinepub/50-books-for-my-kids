@@ -1,0 +1,155 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-public-blog-homepage-that-introduces-the-author-s-pledge-to-read-50-books-to-their-kids-displays-a-visual-progress-tracker-showing-how-many-books-have-been-read-out-of-50-and-lists-the-most-recent-published-book-posts-as-preview-cards",
+      "featureTitle": "Build a public blog homepage that introduces the author's pledge to read 50 books to their kids, displays a visual progress tracker showing how many books have been read out of 50, and lists the most recent published book posts as preview cards.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BookPreviewCard.tsx",
+        "frontend/src/components/ProgressTracker.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-an-individual-book-post-page-that-displays-the-full-content-of-a-single-book-post-including-the-book-title-author-cover-image-if-provided-date-read-summary-the-parent-s-personal-reading-experience-and-review-and-age-range-recommendation",
+      "featureTitle": "Build an individual book post page that displays the full content of a single book post, including the book title, author, cover image (if provided), date read, summary, the parent's personal reading experience and review, and age range recommendation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/BookPostPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-book-archive-list-page-that-shows-all-published-book-posts-in-a-browsable-grid-or-list-each-showing-the-book-cover-if-available-title-and-date-read-this-serves-as-a-full-record-of-the-reading-journey",
+      "featureTitle": "Build a book archive/list page that shows all published book posts in a browsable grid or list, each showing the book cover (if available), title, and date read. This serves as a full record of the reading journey.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/BookArchivePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-include-motivational-messaging-and-calls-to-action-throughout-the-site-on-the-homepage-on-individual-post-pages-and-on-the-archive-page-encouraging-other-parents-to-read-books-to-their-kids",
+      "featureTitle": "Include motivational messaging and calls-to-action throughout the site — on the homepage, on individual post pages, and on the archive page — encouraging other parents to read books to their kids.",
+      "files": [
+        "frontend/src/components/MotivationalBanner.tsx",
+        "frontend/src/pages/BookArchivePage.tsx",
+        "frontend/src/pages/BookPostPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-protected-admin-interface-accessible-only-to-the-authenticated-blog-owner-via-internet-identity-to-create-edit-and-manage-book-posts-including-setting-a-post-to-draft-or-published",
+      "featureTitle": "Implement a protected admin interface (accessible only to the authenticated blog owner via Internet Identity) to create, edit, and manage book posts, including setting a post to draft or published.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AdminGuard.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/pages/AdminBookFormPage.tsx",
+        "frontend/src/pages/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-warm-nurturing-and-joyful-visual-theme-throughout-the-site-using-earthy-tones-playful-typography-and-cozy-book-inspired-imagery-the-design-should-feel-welcoming-to-parents-and-celebrate-the-joy-of-reading-to-children-enforce-this-theme-consistently-across-all-pages-and-components",
+      "featureTitle": "Apply a warm, nurturing, and joyful visual theme throughout the site — using earthy tones, playful typography, and cozy book-inspired imagery. The design should feel welcoming to parents and celebrate the joy of reading to children. Enforce this theme consistently across all pages and components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-the-generated-static-assets-hero-background-image-and-logo-from-frontend-public-assets-generated-on-the-homepage",
+      "featureTitle": "Render the generated static assets — hero background image and logo — from frontend/public/assets/generated on the homepage.",
+      "files": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

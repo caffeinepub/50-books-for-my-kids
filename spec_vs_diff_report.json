@@ -1,0 +1,65 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T05:40:33.809Z",
+  "summary": "The diff implements the vast majority of the specified requirements. A complete backend (REQ-1), all four frontend pages (REQ-2 through REQ-4), motivational banners (REQ-5), Internet Identity-protected admin (REQ-6), warm visual theme (REQ-7), and generated asset rendering (REQ-8) are all present. One minor acceptance criterion — the total count of published posts as a dedicated backend call — appears to be served indirectly through getAllPublishedEntries, but no explicit getPublishedCount canister function is visible. Additionally, the backend uses Map.empty (not stable variables), which violates the constraint that all data must be stored in Motoko stable variables. A hallucinated feature — a user profile system — was added despite the non-goal of single-author and no user-generated content from readers.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "All data must be stored in Motoko stable variables",
+      "reason": "The backend uses Map.empty which are non-stable in-memory structures. No stable var declarations are visible in the truncated backend/main.mo, violating the constraint that all data must be stored in Motoko stable variables.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Total count of published posts is retrievable for the progress tracker",
+      "reason": "No dedicated getPublishedCount or equivalent canister function is visible in the diff. The frontend derives the count client-side from getAllPublishedEntries, but the AC explicitly requires this to be retrievable via a canister call.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system with ProfileSetupModal, UserProfile type, getCallerUserProfile, getUserProfile, and saveCallerUserProfile canister functions",
+      "reason": "The build request specifies a single-author personal blog with no multi-author support and no user-generated content from readers. No requirement asks for user profiles for visitors. The entire user profile subsystem was added without being requested.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/components/Layout.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AdminGuard.tsx",
+    "frontend/src/components/BookPreviewCard.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/MotivationalBanner.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/ProgressTracker.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminBookFormPage.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/BookArchivePage.tsx",
+    "frontend/src/pages/BookPostPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

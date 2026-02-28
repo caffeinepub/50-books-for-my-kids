@@ -1,0 +1,238 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "50 Books for My Kids — Parenting Reading Journey Blog",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build a public blog homepage that introduces the author's pledge to read 50 books to their kids, displays a visual progress tracker showing how many books have been read out of 50, and lists the most recent published book posts as preview cards.",
+      "acceptanceCriteria": [
+        "Homepage displays a clear headline and short paragraph explaining the reading pledge",
+        "Progress bar or counter shows X of 50 books read, updating based on published posts",
+        "Recent book posts appear as cards showing book title, date read, and a short excerpt",
+        "Clicking a card navigates to the full post page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the public homepage that introduces the 50 books pledge, displays a hero section with the generated hero background image from frontend/public/assets/generated/hero-bg.dim_1440x600.png, shows a progress tracker counting published books out of 50, and lists recent published book posts as preview cards. Fetch published entries using getAllPublishedEntries backend method. Include motivational messaging encouraging parents to read to their kids."
+        },
+        {
+          "path": "frontend/src/components/ProgressTracker.tsx",
+          "operation": "create",
+          "description": "Create a visual progress component that displays the reading progress as 'X of 50 books read'. Accept count and total as props and render a progress bar or counter visual using the warm design theme."
+        },
+        {
+          "path": "frontend/src/components/BookPreviewCard.tsx",
+          "operation": "create",
+          "description": "Create a preview card component for displaying a single book post summary. Show book title, date read, and a short excerpt from the summary field. Make the card clickable to navigate to the full post page using the book entry id."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllPublishedEntries.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the getAllPublishedEntries backend method in a React Query query. Return all published book entries for display on public pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the HomePage route at '/' in the application router. Wrap with the Layout component for consistent structure."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build an individual book post page that displays the full content of a single book post, including the book title, author, cover image (if provided), date read, summary, the parent's personal reading experience and review, and age range recommendation.",
+      "acceptanceCriteria": [
+        "Each published post is accessible via a unique route",
+        "All post fields are rendered clearly and readably",
+        "Page includes a back link to the homepage or book archive"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BookPostPage.tsx",
+          "operation": "create",
+          "description": "Create the individual book post page that displays full book post details. Extract the book entry id from the route parameter, fetch the book data using getBookEntry backend method, and render all fields: title, author, cover image (if coverImageURL exists), date read, summary, personal review, and age range recommendation. Include a back navigation link to the homepage or archive. Add motivational messaging encouraging parents to read to their kids at the end of the post."
+        },
+        {
+          "path": "frontend/src/hooks/useGetBookEntry.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the getBookEntry backend method in a React Query query. Accept a book entry id parameter and return the book entry data if found."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the BookPostPage route at '/book/:id' in the application router."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build a book archive/list page that shows all published book posts in a browsable grid or list, each showing the book cover (if available), title, and date read. This serves as a full record of the reading journey.",
+      "acceptanceCriteria": [
+        "Archive page lists all 50 book slots, visually distinguishing read vs. not-yet-read slots",
+        "Published books show title, cover thumbnail, and date read",
+        "Clicking a published book navigates to its full post page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BookArchivePage.tsx",
+          "operation": "create",
+          "description": "Create the book archive page that displays all 50 book slots in a grid layout. Fetch published entries using getAllPublishedEntries backend method. Render published books with cover thumbnail, title, and date read. Visually distinguish read slots (published books) from not-yet-read slots (empty placeholders up to 50 total). Make published book cards clickable to navigate to the full post page. Include motivational messaging encouraging parents to read to their kids."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the BookArchivePage route at '/archive' in the application router."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Include motivational messaging and calls-to-action throughout the site — on the homepage, on individual post pages, and on the archive page — encouraging other parents to read books to their kids.",
+      "acceptanceCriteria": [
+        "Homepage includes at least one motivational banner or section directed at parents",
+        "Individual post pages end with an encouraging message or prompt for parents",
+        "Calls-to-action are warm, community-oriented, and aligned with the blog's mission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MotivationalBanner.tsx",
+          "operation": "create",
+          "description": "Create a reusable motivational banner component that displays warm, encouraging messages to parents about reading to their kids. Accept message text and optional CTA button props. Style using the warm design theme with earthy tones."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add the MotivationalBanner component to the homepage with a message encouraging parents to start their own reading journey with their kids."
+        },
+        {
+          "path": "frontend/src/pages/BookPostPage.tsx",
+          "operation": "modify",
+          "description": "Add an encouraging message at the end of each book post page prompting parents to read this book or start their own reading tradition."
+        },
+        {
+          "path": "frontend/src/pages/BookArchivePage.tsx",
+          "operation": "modify",
+          "description": "Add motivational messaging to the archive page celebrating the reading journey and encouraging parents to build their own reading lists."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement a protected admin interface (accessible only to the authenticated blog owner via Internet Identity) to create, edit, and manage book posts, including setting a post to draft or published.",
+      "acceptanceCriteria": [
+        "Admin area is only accessible after Internet Identity login",
+        "Admin can create a new book post with all required fields",
+        "Admin can edit existing posts and toggle between draft and published",
+        "Admin can delete posts",
+        "Non-authenticated users are redirected away from the admin area"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create the admin dashboard page that lists all book entries (both published and drafts) fetched using getAllEntriesForAdmin backend method. Use the authorization component to guard access: only authenticated admin users can access this page, redirecting non-authenticated users away. Display entries in a manageable list/table with edit and delete actions for each entry. Include a button to create a new book post. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminBookFormPage.tsx",
+          "operation": "create",
+          "description": "Create the admin book form page for creating and editing book posts. Support both create and edit modes by checking for a book id route parameter. For edit mode, fetch existing book data using getBookEntry backend method. Render a form with fields for: book title, author name, cover image URL (optional), date read, summary, personal review, age range recommendation, and published/draft status toggle. On submit, call createBookEntry for new posts or updateBookEntry for edits. Use the authorization component to guard access: only authenticated admin users can access this page. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateBookEntry.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the createBookEntry backend method in a React Query mutation. Handle success and error states, and invalidate relevant queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateBookEntry.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the updateBookEntry backend method in a React Query mutation. Handle success and error states, and invalidate relevant queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteBookEntry.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the deleteBookEntry backend method in a React Query mutation. Handle success and error states, and invalidate relevant queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllEntriesForAdmin.ts",
+          "operation": "create",
+          "description": "Create a custom hook that wraps the getAllEntriesForAdmin backend method in a React Query query. Return all book entries including drafts for admin management."
+        },
+        {
+          "path": "frontend/src/components/AdminGuard.tsx",
+          "operation": "create",
+          "description": "Create an admin guard wrapper component that checks if the current user is authenticated and has admin role using the authorization component methods (isCallerAdmin). If not authenticated or not admin, redirect to the homepage or show an access denied message. Use this to protect admin routes. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a profile setup modal component that prompts first-time authenticated users to enter their name. Use the authorization component's getCallerUserProfile and saveCallerUserProfile methods. Follow the component's guidance to prevent modal flash by checking both actor availability and profile fetch completion. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button component using the authorization component's useInternetIdentity hook. Follow the component's example implementation for handling login, logout, and clearing the query cache on logout. Style the button using the warm design theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register admin routes: AdminDashboardPage at '/admin' and AdminBookFormPage at '/admin/book/new' and '/admin/book/:id/edit'. Wrap admin routes with the AdminGuard component to protect them."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a warm, nurturing, and joyful visual theme throughout the site — using earthy tones, playful typography, and cozy book-inspired imagery. The design should feel welcoming to parents and celebrate the joy of reading to children. Enforce this theme consistently across all pages and components.",
+      "acceptanceCriteria": [
+        "A consistent color palette (warm tones such as amber, terracotta, cream, or forest green) is applied across all pages",
+        "Typography feels warm and readable, with a distinct heading style evoking storytelling",
+        "Layout is clean, comfortable, and parent-friendly on both desktop and mobile",
+        "Hero section on the homepage uses a custom generated background image"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to apply the warm, nurturing visual theme. Define CSS custom properties for the warm color palette (amber, terracotta, cream, forest green) and apply them throughout. Ensure typography feels warm and readable with appropriate font choices and sizing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind configuration to include the warm color palette as custom theme colors (amber, terracotta, cream, forest green). Configure typography plugin settings for storytelling-style headings. Ensure responsive breakpoints support parent-friendly layouts on both desktop and mobile."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout wrapper component that provides consistent structure across all pages. Include a header with the blog logo (loaded from frontend/public/assets/generated/blog-logo.dim_256x256.png), navigation links (home, archive, admin for authenticated admins), and the LoginButton component. Apply the warm design theme styling. Include a footer with additional motivational messaging or social links if desired."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all page routes with the Layout component for consistent structure and navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Render the generated static assets — hero background image and logo — from frontend/public/assets/generated on the homepage.",
+      "acceptanceCriteria": [
+        "Hero background image is loaded from frontend/public/assets/generated/hero-bg.dim_1440x600.png",
+        "Blog logo/icon is loaded from frontend/public/assets/generated/blog-logo.dim_256x256.png",
+        "Images display correctly on all screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update the hero section to use the generated hero background image from frontend/public/assets/generated/hero-bg.dim_1440x600.png as a background. Ensure the image displays responsively across all screen sizes."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Update the header to display the blog logo loaded from frontend/public/assets/generated/blog-logo.dim_256x256.png. Ensure the logo displays correctly and is appropriately sized for the header across all screen sizes."
+        }
+      ]
+    }
+  ]
+}
